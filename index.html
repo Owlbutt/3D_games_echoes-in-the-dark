@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101416">
+  <title>黑暗中的回音 · Echoes in the Dark</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <canvas id="view" aria-label="第一人稱迷宮遊戲場景"></canvas>
+  <main id="menu" class="menu">
+    <header class="masthead">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="M5 18h7l3-8 5 16 4-10 3 2h4"/></svg>
+        <span>ECHOES <i>/</i> IN THE DARK</span>
+      </div>
+      <button class="sound-button" id="sound" type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+        <span id="sound-label">聲音開啟</span>
+      </button>
+    </header>
+    <section class="hero">
+      <div class="intro">
+        <div class="eyebrow"><span class="line"></span> FIRST-PERSON EXPLORATION</div>
+        <h1>黑暗中的回音</h1>
+        <p class="english">Echoes in the Dark</p>
+        <p class="description">在沒有光的迷宮裡，讓聲音為你描繪空間。<br>揮動導盲杖，循著回音與風聲尋找出口。</p>
+        <button id="start" class="primary" type="button">開始遊戲 <span aria-hidden="true">↗</span></button>
+        <p class="start-note">建議佩戴耳機遊玩</p>
+        <div id="fallback" class="fallback" hidden>
+          <p role="status">此環境無法鎖定滑鼠。你可以使用游標模式探索。</p>
+          <button id="cursor-start" class="text-button" type="button">以游標模式遊玩 →</button>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true"><img src="./echo-field.svg" alt=""></div>
+    </section>
+    <section class="controls" aria-label="操作說明">
+      <div class="control-heading"><span class="section-number">01</span><span>操作指南</span><small>CONTROLS</small></div>
+      <div class="control-items">
+        <div class="control"><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span>移動</span></div>
+        <div class="control"><span class="key-icon"><svg viewBox="0 0 24 28"><rect x="4" y="2" width="16" height="24" rx="8"/><path d="M12 2v8M4 12h16"/></svg></span><span>觀察視角</span></div>
+        <div class="control"><span class="key-icon click"><svg viewBox="0 0 24 28"><rect x="4" y="2" width="16" height="24" rx="8"/><path d="M12 2v10M4 12h16"/><path class="mouse-fill" d="M11 3a7 7 0 0 0-6 8h6z"/></svg></span><span>左鍵揮杖</span></div>
+        <div class="control"><kbd class="wide">ESC</kbd><span>解除鎖定</span></div>
+      </div>
+    </section>
+    <footer><span>黑暗中的回音</span><span>WEBGL · AUDIO EXPERIENCE</span></footer>
+  </main>
+  <div id="hud" class="hud" hidden><span>左鍵揮杖</span><span>ESC 解除鎖定</span></div>
+  <div id="pause" class="overlay" hidden>
+    <section class="dialog">
+      <div class="eyebrow"><span class="line"></span> PAUSED</div>
+      <h2>探索已暫停</h2>
+      <p id="pause-note">點擊繼續，重新鎖定滑鼠。</p>
+      <button id="resume" class="primary" type="button">繼續探索 <span>↗</span></button>
+      <button id="restart-pause" class="text-button" type="button">重新開始</button>
+    </section>
+  </div>
+  <div id="win" class="overlay" hidden>
+    <section class="dialog">
+      <div class="eyebrow"><span class="line"></span> EXIT REACHED</div>
+      <h2>你終於找到出口了</h2>
+      <p>回音在身後消散，前方重新有了光。</p>
+      <button id="restart" class="primary" type="button">重新開始 <span>↗</span></button>
+    </section>
+  </div>
+  <div id="error" class="error" role="alert" hidden></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

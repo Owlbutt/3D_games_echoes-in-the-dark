@@ -1,0 +1,102 @@
+:root {
+  color-scheme: dark;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+  color: #e5e9e9;
+  background: #000;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid #b4d8e2; outline-offset: 5px; }
+[hidden] { display: none !important; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.menu {
+  position: fixed; inset: 0; overflow: auto; display: flex; flex-direction: column;
+  padding: 0 clamp(28px, 6.3vw, 112px); background:
+    radial-gradient(ellipse at 76% 41%, #222e32 0, #171e21 32%, transparent 67%),
+    linear-gradient(125deg, #15191b, #101416 65%, #13191b);
+}
+.masthead, footer, .control-heading, .control-items, .control, .keys, .brand, .sound-button {
+  display: flex; align-items: center;
+}
+.masthead { justify-content: space-between; min-height: 88px; border-bottom: 1px solid #ffffff19; flex-shrink: 0; }
+.brand { gap: 13px; font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: .17em; color: #d7e0e1; }
+.brand svg { width: 37px; height: 37px; fill: none; stroke: #b6cbd0; stroke-width: 1.5; }
+.brand i { font-style: normal; color: #82989e; }
+.sound-button {
+  gap: 9px; border: 1px solid #ffffff25; background: #ffffff05; color: #b9c5c8;
+  padding: 9px 13px; border-radius: 4px; font-size: 12px;
+}
+.sound-button:hover, .text-button:hover { color: white; border-color: #ffffff60; }
+.sound-button svg, .key-icon svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sound-button svg { width: 17px; height: 17px; }
+.sound-button[aria-pressed="false"] { opacity: .55; }
+.hero {
+  flex: 1; min-height: 355px; display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: clamp(16px, 3vw, 58px); padding: clamp(24px, 4vh, 65px) 0;
+}
+.intro { position: relative; z-index: 1; }
+.eyebrow { display: flex; align-items: center; gap: 12px; color: #a5b9bf; font: 600 11px/1.4 system-ui, sans-serif; letter-spacing: .19em; }
+.line { width: 29px; height: 1px; background: #a7c2c9; }
+h1 { font-size: clamp(42px, 5.7vw, 102px); line-height: 1.16; margin: 22px 0 4px; font-weight: 700; letter-spacing: -.065em; white-space: nowrap; }
+.english { font: 400 clamp(23px, 2.45vw, 42px)/1.25 Georgia, serif; color: #abbcc0; margin: 0; letter-spacing: -.035em; }
+.description { color: #b2bfc2; font-size: clamp(14px, 1.22vw, 19px); line-height: 1.9; margin: 26px 0 29px; }
+.primary {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 45px;
+  border: 1px solid #dce8e9; border-radius: 4px; background: #dce8e9; color: #152024;
+  padding: 15px 22px; min-width: 185px; font-weight: 700; font-size: 16px;
+  transition: background .2s, transform .2s;
+}
+.primary:hover { background: #f4ffff; transform: translateY(-2px); }
+.primary span { font: 400 21px/1 system-ui, sans-serif; }
+.start-note { font-size: 12px; color: #85979c; margin: 12px 0 0; letter-spacing: .04em; }
+.fallback { color: #b2bfc2; font-size: 13px; margin-top: 14px; }
+.fallback p { margin: 0; }
+.fallback .text-button { color: #c6dce2; padding-top: 7px; text-decoration: underline; }
+.art { width: 100%; max-width: 720px; justify-self: end; }
+.art img { display: block; width: 100%; max-height: 55vh; object-fit: contain; }
+.controls { border-top: 1px solid #ffffff20; padding: 22px 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.control-heading { gap: 11px; color: #d4dddd; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.section-number, .control-heading small, footer { color: #83969c; font: 500 10px/1.4 system-ui, sans-serif; letter-spacing: .14em; }
+.section-number { border: 1px solid #ffffff25; padding: 4px 6px; border-radius: 3px; }
+.control-heading small { margin-left: 2px; }
+.control-items { gap: clamp(14px, 2.5vw, 44px); flex-wrap: wrap; }
+.control { gap: 8px; color: #aab8bc; font-size: 13px; white-space: nowrap; }
+.keys { gap: 3px; }
+kbd, .key-icon {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 25px; height: 27px;
+  color: #d0dcdf; border: 1px solid #ffffff30; border-radius: 4px; background: #ffffff06;
+  font: 600 11px/1 system-ui, sans-serif;
+}
+kbd.wide { padding: 0 6px; }
+.key-icon svg { width: 16px; height: 22px; }
+.mouse-fill { fill: #9cbac3; stroke: none; }
+footer { justify-content: space-between; border-top: 1px solid #ffffff16; min-height: 45px; }
+.hud { position: fixed; bottom: 22px; left: 24px; display: flex; gap: 15px; color: #9aabb1; font-size: 12px; pointer-events: none; }
+.hud span { background: #101719a8; padding: 6px 9px; border: 1px solid #aabec125; border-radius: 3px; }
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; background: #080d10b8; backdrop-filter: blur(5px); }
+.dialog { width: min(420px, calc(100% - 36px)); padding: 34px; border: 1px solid #70858d55; border-radius: 6px; background: #171e21; }
+.dialog h2 { margin: 15px 0 8px; font-size: 30px; }
+.dialog p { color: #aab8bc; line-height: 1.7; margin: 0 0 24px; }
+.text-button { display: block; background: none; color: #aab8bc; border: 0; padding: 12px 0 0; }
+.error { position: fixed; z-index: 5; top: 12px; left: 12px; background: #532c28; color: white; padding: 12px; }
+@media (max-width: 800px) {
+  .menu { padding: 0 24px; }
+  .masthead { min-height: 65px; }
+  .hero { grid-template-columns: 1fr; gap: 8px; padding: 25px 0; }
+  .art { display: none; }
+  h1 { font-size: clamp(42px, 9vw, 72px); }
+  .controls { align-items: flex-start; flex-direction: column; }
+  .control-items { gap: 12px 20px; }
+  footer { padding: 10px 0; }
+}
+@media (max-height: 650px) and (min-width: 801px) {
+  .masthead { min-height: 58px; }
+  .hero { min-height: 260px; padding: 15px 0; }
+  .description { margin: 14px 0; }
+  h1 { margin-top: 12px; }
+  .controls { padding: 12px 0; }
+  footer { min-height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
